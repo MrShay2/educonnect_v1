@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="max-w-7xl mx-auto px-4 py-12">
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+
+        <!-- IMAGE -->
+        <div class="bg-white rounded-3xl shadow-sm overflow-hidden">
+            {% if product.thumbnail %}
+            <img src="{{ product.thumbnail.url }}"
+                 alt="{{ product.nom }}"
+                 class="w-full h-[420px] object-cover">
+            {% else %}
+            <div class="h-[420px] bg-gray-100 flex items-center
+                        justify-center text-gray-400">
+                Image indisponible
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- CONTENT -->
+        <div class="flex flex-col justify-center space-y-6">
+
+            <!-- TITLE -->
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-900">
+                {{ product.nom }}
+            </h1>
+
+            <!-- PRICE -->
+            <p class="text-2xl font-semibold text-indigo-600">
+                {{ product.prix }} $
+            </p>
+
+            <!-- DESCRIPTION -->
+            <p class="text-gray-600 leading-relaxed">
+                {{ product.desc }}
+            </p>
+
+            <!-- STOCK -->
+            {% if product.stock > 0 %}
+            <p class="text-sm text-green-600 font-medium">
+                ✔ En stock ({{ product.stock }} disponibles)
+            </p>
+            {% else %}
+            <p class="text-sm text-red-600 font-medium">
+                ✖ Rupture de stock
+            </p>
+            {% endif %}
+
+            <!-- ACTIONS -->
+            <div class="flex flex-wrap gap-4 pt-4">
+
+                {% if product.stock > 0 %}
+                <a href="{% url 'add_to_cart' product.slug %}"
+                   class="inline-flex items-center justify-center
+                          bg-indigo-600 hover:bg-indigo-700
+                          text-white font-medium
+                          px-6 py-3 rounded-xl transition">
+                    Ajouter au panier
+                </a>
+                {% else %}
+                <button disabled
+                        class="px-6 py-3 rounded-xl
+                               bg-gray-300 text-gray-500
+                               cursor-not-allowed">
+                    Indisponible
+                </button>
+                {% endif %}
+
+                <a href="{% url 'store' %}"
+                   class="inline-flex items-center justify-center
+                          px-6 py-3 rounded-xl
+                          border border-gray-300
+                          text-gray-600 hover:bg-gray-100 transition">
+                    ← Retour
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

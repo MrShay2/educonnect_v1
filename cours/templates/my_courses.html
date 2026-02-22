@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="min-h-screen p-6">
+
+    <!-- HEADER -->
+    <div class="flex justify-between items-center mb-8">
+        <div>
+            <h1 class="text-2xl font-semibold text-slate-900">
+                Mes cours
+            </h1>
+            <p class="text-sm text-slate-500">
+                Continue ton apprentissage
+            </p>
+        </div>
+
+        <input type="search"
+               placeholder="Rechercher un cours..."
+               class="px-4 py-2.5 rounded-xl bg-white shadow-sm
+                      text-sm outline-none focus:ring-2 focus:ring-indigo-500">
+    </div>
+
+    <!-- COURS GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- COURSE CARD -->
+        <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <div class="h-36 bg-slate-200 flex items-center justify-center">
+                <i class="fa-solid fa-play text-3xl text-slate-400"></i>
+            </div>
+
+            <div class="p-5 space-y-4">
+                <div>
+                    <h3 class="font-medium text-slate-800">
+                        Mathématiques
+                    </h3>
+                    <p class="text-xs text-slate-500">
+                        Prof. Kanku
+                    </p>
+                </div>
+
+                <div>
+                    <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                        <div class="h-full bg-indigo-600" style="width: 70%"></div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">Progression 70%</p>
+                </div>
+
+                <a href="{% url 'list_course' %}"
+                   class="block text-center text-sm font-medium
+                          bg-emerald-600 text-white py-2.5 rounded-xl
+                          hover:bg-indigo-700 transition">
+                    Continuer le cours
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block main %}
+
+<div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+    <!-- HEADER -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+            <h1 class="text-3xl font-semibold text-slate-800">Finances</h1>
+            <p class="text-slate-500 text-sm">Gestion des paiements et revenus</p>
+        </div>
+
+        <button class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm font-medium hover:bg-indigo-700">
+            Exporter les transactions
+        </button>
+    </div>
+
+    <!-- STATS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <p class="text-sm text-slate-500">Revenus mensuels</p>
+            <h3 class="text-2xl font-semibold text-slate-800 mt-2">$12,450</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <p class="text-sm text-slate-500">Paiements reçus</p>
+            <h3 class="text-2xl font-semibold text-slate-800 mt-2">342</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <p class="text-sm text-slate-500">En attente</p>
+            <h3 class="text-2xl font-semibold text-amber-600 mt-2">18</h3>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl shadow-sm">
+            <p class="text-sm text-slate-500">Échecs</p>
+            <h3 class="text-2xl font-semibold text-rose-600 mt-2">5</h3>
+        </div>
+    </div>
+
+    <!-- MÉTHODES DE PAIEMENT -->
+    <div class="bg-white rounded-2xl shadow-sm p-6">
+        <h3 class="text-lg font-medium text-slate-800 mb-6">
+            Méthodes de paiement
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="p-5 rounded-xl bg-slate-50 flex items-center justify-between">
+                <div>
+                    <p class="font-medium text-slate-700">Carte bancaire</p>
+                    <p class="text-sm text-slate-500">Visa, Mastercard</p>
+                </div>
+                <span class="text-emerald-600 text-sm font-medium">Actif</span>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 flex items-center justify-between">
+                <div>
+                    <p class="font-medium text-slate-700">Mobile Money</p>
+                    <p class="text-sm text-slate-500">M-Pesa, Airtel, Orange</p>
+                </div>
+                <span class="text-emerald-600 text-sm font-medium">Actif</span>
+            </div>
+
+            <div class="p-5 rounded-xl bg-slate-50 flex items-center justify-between">
+                <div>
+                    <p class="font-medium text-slate-700">Cash</p>
+                    <p class="text-sm text-slate-500">Paiement manuel</p>
+                </div>
+                <span class="text-amber-600 text-sm font-medium">Manuel</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRANSACTIONS -->
+    <div class="bg-white rounded-2xl shadow-sm p-6">
+        <h3 class="text-lg font-medium text-slate-800 mb-6">
+            Dernières transactions
+        </h3>
+
+        <table class="w-full text-sm">
+            <thead class="text-slate-500">
+                <tr>
+                    <th class="text-left py-2">Élève</th>
+                    <th>Méthode</th>
+                    <th>Montant</th>
+                    <th>Statut</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                <tr class="text-slate-700">
+                    <td class="py-3">Jean Mbuyi</td>
+                    <td>Carte</td>
+                    <td>$120</td>
+                    <td class="text-emerald-600">Payé</td>
+                    <td>12 Jan 2026</td>
+                </tr>
+                <tr class="text-slate-700">
+                    <td class="py-3">Sarah K.</td>
+                    <td>Mobile Money</td>
+                    <td>$80</td>
+                    <td class="text-amber-600">En attente</td>
+                    <td>10 Jan 2026</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block main %}
+
+<div class="max-w-7xl mx-auto px-6 py-10 space-y-10">
+
+    <!-- HEADER -->
+    <div>
+        <h1 class="text-3xl font-semibold text-slate-800">Reports</h1>
+        <p class="text-slate-500 text-sm">Rapports et analyses globales</p>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="bg-white rounded-2xl shadow-sm p-6 flex flex-col md:flex-row gap-4">
+        <select class="px-4 py-2 rounded-xl bg-slate-50 text-sm">
+            <option>Cette année</option>
+            <option>Ce mois</option>
+            <option>Personnalisé</option>
+        </select>
+
+        <select class="px-4 py-2 rounded-xl bg-slate-50 text-sm">
+            <option>Toutes les écoles</option>
+            <option>École A</option>
+            <option>École B</option>
+        </select>
+
+        <button class="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-sm">
+            Générer
+        </button>
+    </div>
+
+    <!-- REPORT TYPES -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <div class="bg-white rounded-2xl shadow-sm p-6 space-y-4">
+            <h3 class="font-medium text-slate-800">Rapport académique</h3>
+            <p class="text-sm text-slate-500">
+                Résultats, progression, taux de réussite
+            </p>
+            <button class="text-indigo-600 text-sm font-medium">
+                Télécharger PDF →
+            </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-6 space-y-4">
+            <h3 class="font-medium text-slate-800">Rapport financier</h3>
+            <p class="text-sm text-slate-500">
+                Revenus, paiements, impayés
+            </p>
+            <button class="text-indigo-600 text-sm font-medium">
+                Télécharger Excel →
+            </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm p-6 space-y-4">
+            <h3 class="font-medium text-slate-800">Présences</h3>
+            <p class="text-sm text-slate-500">
+                Présences élèves & enseignants
+            </p>
+            <button class="text-indigo-600 text-sm font-medium">
+                Télécharger PDF →
+            </button>
+        </div>
+
+    </div>
+
+    <!-- HISTORIQUE -->
+    <div class="bg-white rounded-2xl shadow-sm p-6">
+        <h3 class="text-lg font-medium text-slate-800 mb-4">
+            Historique des rapports générés
+        </h3>
+
+        <ul class="space-y-3 text-sm text-slate-600">
+            <li>📄 Rapport financier — Janvier 2026</li>
+            <li>📄 Rapport académique — Trimestre 1</li>
+            <li>📄 Rapport présence — Décembre 2025</li>
+        </ul>
+    </div>
+
+</div>
+
+{% endblock %}

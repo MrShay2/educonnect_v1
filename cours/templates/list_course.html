@@ -1,0 +1,141 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="max-w-7xl mx-auto px-4 py-12 space-y-20">
+
+    {% for branche in branches %}
+    <section class="space-y-14">
+
+        <!-- ===== BRANCHE HEADER ===== -->
+        <div class="flex items-center gap-4">
+            <div class="w-1.5 h-14 bg-indigo-600 rounded-full"></div>
+            <div>
+                <h2 class="text-2xl md:text-3xl font-bold text-slate-900">
+                    {{ branche.nom }}
+                </h2>
+                <p class="text-sm text-slate-500">
+                    Organisation des cours par type
+                </p>
+            </div>
+        </div>
+
+        <!-- ================================================= -->
+        <!-- ================= COURS ÉCRITS ================= -->
+        <!-- ================================================= -->
+        <div class="space-y-6">
+
+            <!-- HEADER -->
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-semibold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-book text-indigo-600"></i>
+                    Cours écrits
+                </h3>
+
+                {% if user.role == 'teacher' %}
+                <a href="{% url 'create_cours' %}"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-lg
+                          bg-indigo-600 text-white text-sm font-medium
+                          hover:bg-indigo-700 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    Nouveau
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                {% for course in courses %}
+                {% if course.branche_id == branche.id %}
+                <a href="{% url 'view_course' course.slug %}"
+                   class="group bg-white rounded-2xl p-6 shadow-sm
+                          hover:shadow-xl transition flex flex-col">
+
+                    <span class="mb-3 w-fit px-3 py-1 rounded-full text-xs font-medium
+                                 bg-indigo-100 text-indigo-700">
+                        Cours écrit
+                    </span>
+
+                    <h4 class="text-lg font-semibold text-slate-900
+                               group-hover:text-indigo-600 transition">
+                        {{ course.nom }}
+                    </h4>
+
+                    <p class="text-sm text-slate-500 mt-2">
+                        Pondération : {{ course.ponderation }}
+                    </p>
+
+                    <span class="mt-auto pt-5 text-sm font-medium text-indigo-600">
+                        Consulter →
+                    </span>
+                </a>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- ================================================= -->
+        <!-- ================= COURS VIDÉOS ================= -->
+        <!-- ================================================= -->
+        <div class="space-y-6">
+
+            <!-- HEADER -->
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-semibold text-slate-800 flex items-center gap-2">
+                    <i class="fa-solid fa-video text-emerald-600"></i>
+                    Cours vidéo
+                </h3>
+
+                {% if user.role == 'teacher' %}
+                <a href="{% url 'create_video_cours' %}"
+                   class="inline-flex items-center gap-2 px-4 py-2 rounded-lg
+                          bg-emerald-600 text-white text-sm font-medium
+                          hover:bg-emerald-700 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    Nouvelle vidéo
+                </a>
+                {% endif %}
+            </div>
+
+            <!-- GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                {% for course_video in courses_video %}
+                {% if course_video.branche_id == branche.id %}
+                <a href="{% url 'view_video_course' course_video.slug %}"
+                   class="group bg-white rounded-2xl p-6 shadow-sm
+                          hover:shadow-xl transition flex flex-col">
+
+                    <span class="mb-3 w-fit px-3 py-1 rounded-full text-xs font-medium
+                                 bg-emerald-100 text-emerald-700">
+                        Vidéo
+                    </span>
+
+                    <h4 class="text-lg font-semibold text-slate-900
+                               group-hover:text-emerald-600 transition">
+                        {{ course_video.nom }}
+                    </h4>
+
+                    <p class="text-sm text-slate-500 mt-2">
+                        Apprentissage vidéo
+                    </p>
+
+                    <span class="mt-auto pt-5 text-sm font-medium text-emerald-600">
+                        Regarder →
+                    </span>
+                </a>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </section>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

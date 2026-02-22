@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+
+{% block main %}
+
+<div class="max-w-4xl mx-auto px-4 py-10 space-y-8">
+    <a href="{% url 'blog_list' %}">Retour</a>
+    <!-- ARTICLE CARD -->
+    <article class="bg-white rounded-3xl shadow-sm overflow-hidden">
+
+        <!-- IMAGE -->
+        {% if article.thumbnail %}
+        <div class="relative h-80 overflow-hidden">
+            <img
+                src="{{ article.thumbnail.url }}"
+                alt="{{ article.titre }}"
+                class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+
+            <!-- Category -->
+            <span class="absolute top-6 left-6
+                         bg-indigo-600 text-white
+                         text-xs font-semibold px-4 py-1 rounded-full">
+                {{ article.category }}
+            </span>
+        </div>
+        {% endif %}
+
+        <!-- CONTENT -->
+        <div class="p-8 space-y-6">
+
+            <!-- TITLE -->
+            <h1 class="text-3xl font-bold text-gray-900 leading-tight">
+                {{ article.titre }}
+            </h1>
+
+            <!-- META -->
+            <div class="flex items-center gap-4 text-sm text-gray-500">
+                <span class="font-medium text-gray-700">
+                    {{ article.author }}
+                </span>
+                <span>•</span>
+                <span>{{ article.created_at|date:"d M Y" }}</span>
+            </div>
+
+            <!-- BODY -->
+            <div class="text-gray-700 leading-relaxed text-base space-y-4">
+                {{ article.content|linebreaks }}
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex items-center justify-between pt-6 border-t">
+
+                <!-- Likes -->
+                <button
+                    class="flex items-center gap-2 text-gray-600
+                           hover:text-red-600 transition font-medium">
+                    ❤️ <span>Like</span>
+                    <span class="text-sm text-gray-400">(12)</span>
+                </button>
+
+                <!-- Share -->
+                <button
+                    class="text-gray-500 hover:text-indigo-600 transition text-sm font-medium">
+                    Partager
+                </button>
+            </div>
+
+        </div>
+    </article>
+
+    <!-- COMMENTS SECTION -->
+    <section class="bg-white rounded-3xl shadow-sm p-8 space-y-6">
+
+        <h3 class="text-xl font-bold text-gray-800">
+            Commentaires (3)
+        </h3>
+
+        <!-- COMMENT FORM -->
+        <form class="flex items-start gap-4">
+            <img
+                src="{{ user.profil_pic.url }}"
+                class="w-10 h-10 rounded-full object-cover">
+
+            <textarea
+                rows="3"
+                placeholder="Écrire un commentaire..."
+                class="w-full resize-none rounded-xl border
+                       border-gray-200 p-4 text-sm
+                       focus:outline-none focus:ring-2
+                       focus:ring-indigo-500"></textarea>
+        </form>
+
+        <div class="flex justify-end">
+            <button
+                class="bg-indigo-600 hover:bg-indigo-700
+                       text-white text-sm font-semibold
+                       px-6 py-2 rounded-xl transition">
+                Publier
+            </button>
+        </div>
+
+        <!-- COMMENTS LIST -->
+        <div class="space-y-6">
+
+            <!-- Comment -->
+            <div class="flex gap-4">
+                <img
+                    src="https://placehold.co/40"
+                    class="w-10 h-10 rounded-full object-cover">
+
+                <div class="bg-gray-50 rounded-2xl p-4 w-full">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="font-semibold text-sm text-gray-800">
+                            John Doe
+                        </span>
+                        <span class="text-xs text-gray-400">
+                            2h ago
+                        </span>
+                    </div>
+
+                    <p class="text-sm text-gray-700">
+                        Très bel article, merci pour le partage 👏
+                    </p>
+
+                    <div class="flex gap-4 mt-3 text-xs text-gray-500">
+                        <button class="hover:text-indigo-600 transition">
+                            Like
+                        </button>
+                        <button class="hover:text-indigo-600 transition">
+                            Répondre
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+
+{% endblock %}

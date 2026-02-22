@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<style>
+input[type="text"],
+select,
+textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    font-size: 14px;
+    color: #0f172a;
+    outline: none;
+    transition: all 0.25s ease;
+    margin-bottom: 2rem;
+}
+</style>
+
+<div class="min-h-screen py-10 px-4">
+
+    <div class="max-w-6xl mx-auto">
+
+
+        <!-- CARD -->
+        <form method="POST" enctype="multipart/form-data"
+              class="bg-white rounded-2xl shadow-sm p-10 space-y-10">
+            {% csrf_token %}
+<!-- TITLE -->
+        <div class="mb-8">
+            <h1 class="text-2xl font-semibold text-slate-900">
+                Inscription de l’élève
+            </h1>
+            <p class="text-sm text-slate-500 mt-1">
+                Informations personnelles et scolaires
+            </p>
+        </div>
+            <!-- PHOTO + IDENTITÉ -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-10 items-start">
+
+                <!-- PHOTO -->
+                <div class="flex flex-col items-center gap-4">
+                    <div id="previewBox"
+                         class="w-36 h-36 rounded-full bg-slate-200
+                                flex items-center justify-center overflow-hidden">
+                        <i class="fa-solid fa-user text-slate-400 text-3xl"></i>
+                    </div>
+
+                    <label class="text-xs text-indigo-600 font-medium cursor-pointer">
+                        Modifier la photo
+                        {{ form.photo_passport }}
+                    </label>
+                </div>
+
+                <!-- INFOS -->
+                <div class="lg:col-span-2 space-y-8">
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="label">Nom</label>
+                            {{ form.nom }}
+                        </div>
+
+                        <div>
+                            <label class="label">Prénom</label>
+                            {{ form.prenom }}
+                        </div>
+
+                        <div>
+                            <label class="label">Genre</label>
+                            {{ form.genre }}
+                        </div>
+
+                        <div>
+                            <label class="label">Date de naissance</label>
+                            {{ form.date_naissance }}
+                        </div>
+                    </div>
+
+                    <!-- ECOLE CACHÉE -->
+                    {{ form.ecole }}
+
+                </div>
+            </div>
+
+            <!-- SEPARATOR -->
+            <div class="h-px bg-slate-200"></div>
+
+            <!-- SCOLARITÉ -->
+            <div>
+                <h3 class="text-lg font-medium text-slate-800 mb-6">
+                    Informations scolaires
+                </h3>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div>
+                        <label class="label">Niveau</label>
+                        {{ form.niveau }}
+                    </div>
+
+                    <div>
+                        <label class="label">Option</label>
+                        {{ form.option }}
+                    </div>
+
+                    <div>
+                        <label class="label">Classe</label>
+                        {{ form.classe }}
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="flex justify-end items-center gap-4 pt-6">
+                <a href="javascript:history.back()"
+                   class="text-sm text-slate-500 hover:text-slate-700">
+                    Annuler
+                </a>
+
+                <button type="submit"
+                        class="px-6 py-2.5 rounded-xl
+                               bg-indigo-600 text-white text-sm font-medium
+                               hover:bg-indigo-700 transition">
+                    Enregistrer
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- IMAGE PREVIEW -->
+<script>
+const input = document.querySelector('input[type="file"]');
+const preview = document.getElementById('previewBox');
+
+if (input) {
+    input.addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            preview.innerHTML = `
+                <img src="${reader.result}"
+                     class="w-full h-full object-cover">
+            `;
+        };
+        reader.readAsDataURL(file);
+    });
+}
+</script>
+
+{% endblock %}

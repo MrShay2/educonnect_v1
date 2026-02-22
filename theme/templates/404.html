@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="min-h-[80vh] flex items-center justify-center px-4">
+
+    <div class="max-w-2xl w-full text-center space-y-8">
+
+        <!-- ICON / ILLUSTRATION -->
+        <div class="flex justify-center">
+            <div class="w-32 h-32 rounded-full
+                        bg-gradient-to-r from-indigo-600 to-purple-600
+                        flex items-center justify-center
+                        text-white shadow-lg">
+                <i class="fa-solid fa-triangle-exclamation text-5xl"></i>
+            </div>
+        </div>
+
+        <!-- ERROR CODE -->
+        <h1 class="text-7xl font-extrabold text-slate-800 tracking-tight">
+            404
+        </h1>
+
+        <!-- MESSAGE -->
+        <div class="space-y-2">
+            <h2 class="text-2xl font-semibold text-slate-800">
+                Page introuvable
+            </h2>
+            <p class="text-slate-500">
+                La page que vous recherchez n’existe pas ou a été déplacée.
+            </p>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex flex-col sm:flex-row justify-center gap-4 pt-4">
+
+            <a href="{% url 'index' %}"
+               class="inline-flex items-center justify-center gap-2
+                      px-6 py-3 rounded-xl
+                      bg-indigo-600 text-white font-medium
+                      hover:bg-indigo-700 transition">
+                <i class="fa-solid fa-house"></i>
+                Retour au tableau de bord
+            </a>
+
+            <button onclick="history.back()"
+               class="inline-flex items-center justify-center gap-2
+                      px-6 py-3 rounded-xl
+                      bg-slate-100 text-slate-700 font-medium
+                      hover:bg-slate-200 transition">
+                <i class="fa-solid fa-arrow-left"></i>
+                Page précédente
+            </button>
+
+        </div>
+
+        <!-- FOOT NOTE -->
+        <p class="text-xs text-slate-400 pt-6">
+            Si le problème persiste, veuillez contacter l’administration.
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="max-w-7xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- HEADER -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-semibold text-slate-800">
+                Écoles
+            </h1>
+            <p class="text-sm text-slate-500">
+                Liste des établissements enregistrés sur la plateforme
+            </p>
+        </div>
+
+        {% if user.role == 'admin' %}
+        <a href="{% url 'create_school' %}"
+           class="inline-flex items-center gap-2
+                  px-5 py-3 rounded-xl
+                  bg-indigo-600 text-white font-medium
+                  hover:bg-indigo-700 transition shadow">
+            <i class="fa-solid fa-plus"></i>
+            Enregistrer une école
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        {% for school in schools %}
+        <div class="bg-white rounded-2xl shadow-sm hover:shadow-lg transition overflow-hidden group flex flex-col">
+
+            <!-- LOGO / IMAGE -->
+            <div class="h-40 bg-slate-100 flex items-center justify-center overflow-hidden">
+                {% if school.embleme %}
+                    <img src="{{ school.embleme.url }}"
+                         alt="{{ school.nom }}"
+                         class="h-full w-full object-contain p-5
+                                group-hover:scale-105 transition duration-300">
+                {% else %}
+                    <div class="w-20 h-20 rounded-full bg-indigo-100
+                                flex items-center justify-center
+                                text-indigo-600 text-3xl font-bold">
+                        {{ school.nom|first }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- CONTENT -->
+            <div class="p-6 flex-1 flex flex-col justify-between">
+
+                <div>
+                    <h3 class="text-lg font-semibold text-slate-800 mb-2">
+                        {{ school.nom }}
+                    </h3>
+
+                    <div class="text-sm text-slate-500 space-y-1">
+                        {% if school.bp %}
+                        <p>
+                            <span class="font-medium text-slate-700">BP :</span>
+                            {{ school.bp }}
+                        </p>
+                        {% endif %}
+
+                        {% if school.adresse %}
+                        <p class="line-clamp-2">
+                            <span class="font-medium text-slate-700">Adresse :</span>
+                            {{ school.adresse }}
+                        </p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- ACTIONS -->
+                <div class="mt-6 pt-4 flex items-center justify-between text-sm">
+
+                    <a href="{% url 'view_school' school.id %}"
+                       class="inline-flex items-center gap-1
+                              text-indigo-600 hover:text-indigo-800
+                              font-medium transition">
+                        {% if user.role == 'admin' %}
+                            Gérer l’école →
+                        {% else %}
+                            Voir l’école →
+                        {% endif %}
+                    </a>
+
+                    {% if user.role == 'admin' %}
+                    <div class="flex gap-3 opacity-0 group-hover:opacity-100 transition">
+                        <a href=""
+                           class="text-slate-400 hover:text-amber-600 transition">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href=""
+                           class="text-slate-400 hover:text-red-600 transition">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <!-- EMPTY STATE -->
+        <div class="col-span-full">
+            <div class="bg-white rounded-2xl p-12 text-center text-slate-500 shadow-sm">
+                <i class="fa-solid fa-school text-5xl mb-4 text-slate-300"></i>
+                <p class="font-medium">Aucune école enregistrée</p>
+                {% if user.role == 'admin' %}
+                <p class="text-sm mt-1">
+                    Commencez par enregistrer une école.
+                </p>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

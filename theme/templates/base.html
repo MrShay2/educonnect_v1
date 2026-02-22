@@ -1,0 +1,164 @@
+{% load static tailwind_tags %}
+{% load livereload_tags %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>EduConnect</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts@3.46.0/dist/apexcharts.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.0/chart.min.js"></script>
+
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+
+    <!-- Tailwind -->
+    {% tailwind_css %}
+    {% load static %}
+    {% livereload_script %}
+    <link rel="icon" type="image/png" href="{% static 'images/edufirsticon.png' %}" >
+</head>
+
+<body class="bg-slate-50 font-['Inter']">
+
+<!-- OVERLAY (mobile) -->
+<div id="sidebar-overlay"
+     class="fixed inset-0 bg-black/40 z-30 hidden md:hidden">
+</div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar"
+       class="fixed inset-y-0 left-0 z-40 w-64
+              bg-white shadow-lg
+              transform -translate-x-full
+              md:translate-x-0 transition-transform duration-300">
+
+    {% include 'layout/sidebar.html' %}
+</aside>
+
+<!-- MAIN -->
+<div class="min-h-screen md:ml-64 flex flex-col">
+
+    <!-- NAVBAR -->
+    {% include 'layout/navbar.html' %}
+
+    <!-- CONTENT -->
+    <main class="flex-1 p-4 sm:p-6 overflow-y-auto">
+        <div id="global-loader"
+     class="fixed inset-0 z-[9999]
+            bg-white/70 backdrop-blur-sm
+            flex items-center justify-center">
+
+    <div class="flex flex-col items-center gap-4">
+        <div class="w-10 h-10 border-4 border-indigo-600
+                    border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-sm text-gray-600 font-medium">
+            <span class="loading loading-spinner loading-xl"></span>
+        </p>
+    </div>
+</div>
+        {% block main %}
+        {% endblock %}
+    </main>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/@popperjs/core@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+/* ===============================
+   SIDEBAR TOGGLE (FIXED)
+================================ */
+const sidebar = document.getElementById('sidebar')
+const overlay = document.getElementById('sidebar-overlay')
+const toggleBtn = document.querySelector('.sidebar-toggle')
+
+if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('-translate-x-full')
+        overlay.classList.toggle('hidden')
+    })
+}
+
+overlay.addEventListener('click', () => {
+    sidebar.classList.add('-translate-x-full')
+    overlay.classList.add('hidden')
+})
+
+/* ===============================
+   DROPDOWNS (POPUP)
+================================ */
+document.querySelectorAll('.dropdown').forEach((dropdown, index) => {
+    const toggle = dropdown.querySelector('.dropdown-toggle')
+    const menu = dropdown.querySelector('.dropdown-menu')
+
+    if (!toggle || !menu) return
+
+    const popper = Popper.createPopper(toggle, menu, {
+        placement: 'bottom-end',
+        modifiers: [{ name: 'offset', options: { offset: [0, 8] } }]
+    })
+
+    toggle.addEventListener('click', e => {
+        e.preventDefault()
+        menu.classList.toggle('hidden')
+        popper.update()
+    })
+})
+
+document.addEventListener('click', e => {
+    if (!e.target.closest('.dropdown')) {
+        document.querySelectorAll('.dropdown-menu')
+            .forEach(m => m.classList.add('hidden'))
+    }
+})
+</script>
+
+<script>
+const loader = document.getElementById('global-loader')
+
+// 🔹 Afficher le loader
+function showLoader() {
+    loader.classList.remove('hidden')
+}
+
+// 🔹 Cacher le loader
+function hideLoader() {
+    loader.classList.add('hidden')
+}
+
+// 🔹 Soumission de tous les formulaires
+document.addEventListener('submit', function () {
+    showLoader()
+})
+
+// 🔹 Clic sur tous les liens internes
+document.addEventListener('click', function (e) {
+    const link = e.target.closest('a')
+    if (!link) return
+
+    const href = link.getAttribute('href')
+
+    if (
+        href &&
+        !href.startsWith('#') &&
+        !href.startsWith('javascript') &&
+        !link.hasAttribute('target')
+    ) {
+        showLoader()
+    }
+})
+
+// 🔹 Sécurité : cacher le loader après chargement
+window.addEventListener('load', hideLoader)
+</script>
+
+
+</body>
+</html>

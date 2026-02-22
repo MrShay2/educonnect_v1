@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="max-w-7xl mx-auto px-4 py-10 space-y-10">
+
+    <!-- ========================= -->
+    <!-- HEADER -->
+    <!-- ========================= -->
+    <div class="flex items-center justify-between">
+        <div>
+            <div class="flex items-center gap-3">
+                <div class="w-2 h-10 bg-indigo-600 rounded-full"></div>
+                <h1 class="text-2xl md:text-3xl font-bold text-gray-900">
+                Blog scolaire
+                </h1>
+            </div>
+            <p class="text-gray-500 text-sm mt-1">
+                Actualités, annonces et articles pédagogiques
+            </p>
+        </div>
+
+        {% if user.role == 'admin' or user.role == 'teacher' %}
+        <a href="{% url 'new_post' %}"
+           class="inline-flex items-center gap-2
+                  bg-indigo-600 hover:bg-indigo-700
+                  text-white text-sm font-medium
+                  px-4 py-2 rounded-xl transition">
+            + Créer un article
+        </a>
+        {% endif %}
+    </div>
+
+    <!-- ========================= -->
+    <!-- CATEGORIES (MOBILE FIRST) -->
+    <!-- ========================= -->
+    <section class="lg:hidden">
+        <h3 class="font-semibold text-gray-800 mb-3">
+            Catégories
+        </h3>
+
+        <div class="flex gap-4 overflow-x-auto pb-2">
+            {% for category in categories %}
+            <a href="#"
+               class="flex-shrink-0 w-40 h-24 relative rounded-2xl overflow-hidden">
+
+                {% if category.category_thumbunail %}
+                <img src="{{ category.category_thumbunail.url }}"
+                     class="absolute inset-0 w-full h-full object-cover">
+                {% endif %}
+
+                <div class="absolute inset-0 bg-indigo-900/60"></div>
+
+                <div class="relative z-10 h-full flex flex-col
+                            justify-center items-center text-white text-center">
+                    <span class="font-semibold text-sm">
+                        {{ category.nom }}
+                    </span>
+                    <span class="text-xs opacity-80">
+                        {{ category.posts.count }} posts
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- ========================= -->
+    <!-- MAIN GRID -->
+    <!-- ========================= -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+        <!-- POSTS -->
+        <section class="lg:col-span-8 space-y-6">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+                {% for article in articles %}
+                <article class="bg-white rounded-2xl shadow-sm
+                               hover:shadow-xl transition
+                               overflow-hidden flex flex-col group">
+
+                    <!-- IMAGE -->
+                    {% if article.thumbnail %}
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="{{ article.thumbnail.url }}"
+                             alt="{{ article.titre }}"
+                             class="w-full h-full object-cover
+                                    group-hover:scale-110 transition-transform duration-500">
+
+                        <span class="absolute top-4 left-4
+                                     bg-indigo-600 text-white text-xs
+                                     px-3 py-1 rounded-full font-medium">
+                            {{ article.category }}
+                        </span>
+                    </div>
+                    {% endif %}
+
+                    <!-- CONTENT -->
+                    <div class="p-6 flex flex-col flex-1">
+
+                        {% if user.role == 'admin' or user.role == 'teacher' and article.author == request.user %}
+                        <div class="flex gap-3 text-xs mb-2">
+                            <a href="{% url 'edit_post' article.id %}"
+                               class="text-indigo-600 hover:underline">
+                                Modifier
+                            </a>
+                            <a href="{% url 'delete_post' article.id %}"
+                               class="text-red-500 hover:underline">
+                                Supprimer
+                            </a>
+                        </div>
+                        {% endif %}
+
+                        <a href="{% url 'post_detail' article.slug %}"
+                           class="text-lg font-bold text-gray-900
+                                  hover:text-indigo-600 transition mb-2">
+                            {{ article.titre }}
+                        </a>
+
+                        <p class="text-sm text-gray-600 leading-relaxed mb-4">
+                            {{ article.content|striptags|truncatewords:4 }}
+                        </p>
+
+                        <div class="mt-auto flex items-center
+                                    justify-between text-xs text-gray-400">
+                            <span class="font-medium text-gray-500">
+                                {{ article.author }}
+                            </span>
+                            <span>
+                                {{ article.created_at|date:"d M Y" }}
+                            </span>
+                        </div>
+                    </div>
+                </article>
+                {% endfor %}
+
+            </div>
+        </section>
+
+        <!-- ========================= -->
+        <!-- SIDEBAR (DESKTOP ONLY) -->
+        <!-- ========================= -->
+        <aside class="hidden lg:block lg:col-span-4 space-y-6">
+
+            <!-- CATEGORIES -->
+            <div class="bg-white rounded-2xl shadow-sm p-6">
+                <h4 class="font-bold text-gray-800 mb-4">
+                    Catégories
+                </h4>
+
+                <div class="grid grid-cols-2 gap-4">
+                    {% for category in categories %}
+                    <a href="#"
+                       class="relative h-24 rounded-xl overflow-hidden group">
+
+                        {% if category.category_thumbunail %}
+                        <img src="{{ category.category_thumbunail.url }}"
+                             class="absolute inset-0 w-full h-full object-cover
+                                    opacity-80 group-hover:opacity-100 transition">
+                        {% endif %}
+
+                        <div class="absolute inset-0 bg-indigo-900/50
+                                    group-hover:bg-indigo-900/30 transition"></div>
+
+                        <div class="relative z-10 h-full flex flex-col
+                                    justify-center items-center text-white">
+                            <span class="font-semibold text-sm">
+                                {{ category.nom }}
+                            </span>
+                            <span class="text-xs opacity-80">
+                                {{ category.posts.count }} posts
+                            </span>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- INFO -->
+            <div class="bg-indigo-600 text-white rounded-2xl p-6">
+                <h4 class="font-bold mb-2">
+                    Blog scolaire
+                </h4>
+                <p class="text-sm text-indigo-100 leading-relaxed">
+                    Articles pédagogiques, annonces officielles
+                    et actualités de l’établissement.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+</div>
+
+{% endblock %}

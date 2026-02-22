@@ -1,0 +1,7 @@
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <h3>Voulez-vous vraiment supprimer ce post?</h3>
+    <button type="submit">Supprimer</button>
+    <a href="{% url 'post_detail' article.slug %}">Annuler</a>
+</form>

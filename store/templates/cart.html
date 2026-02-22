@@ -1,0 +1,130 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<div class="max-w-6xl mx-auto px-4 py-8 space-y-8">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between">
+        <a href="{% url 'store' %}"
+           class="inline-flex items-center gap-2 text-sm text-indigo-600 hover:underline">
+            ← Continuer mes achats
+        </a>
+
+        <h2 class="text-2xl font-bold text-slate-800">
+            Mon panier
+        </h2>
+    </div>
+
+    {% if orders %}
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+        <!-- LISTE PRODUITS -->
+        <div class="lg:col-span-8 space-y-6">
+
+            {% for order in orders %}
+            <div class="bg-white rounded-2xl shadow-sm p-5 flex gap-5">
+
+                <!-- IMAGE -->
+                <div class="w-24 h-24 rounded-xl overflow-hidden bg-gray-100 shrink-0">
+                    {% if order.product.thumbnail %}
+                    <img src="{{ order.product.thumbnail.url }}"
+                         alt="{{ order.product.nom }}"
+                         class="w-full h-full object-cover">
+                    {% endif %}
+                </div>
+
+                <!-- INFOS -->
+                <div class="flex-1 flex flex-col justify-between">
+
+                    <div>
+                        <h3 class="font-semibold text-slate-800">
+                            {{ order.product.nom }}
+                        </h3>
+
+                        <p class="text-sm text-slate-500 mt-1">
+                            Quantité :
+                            <span class="font-medium">{{ order.quantity }}</span>
+                        </p>
+                    </div>
+
+                    <!-- ACTIONS -->
+                    <div class="flex items-center justify-between mt-4">
+
+                        <!-- Quantité (future JS) -->
+                        <div class="flex items-center gap-2">
+                            <button class="w-8 h-8 rounded-lg border
+                                           hover:bg-gray-100">
+                                −
+                            </button>
+
+                            <span class="w-10 text-center">
+                                {{ order.quantity }}
+                            </span>
+
+                            <button class="w-8 h-8 rounded-lg border
+                                           hover:bg-gray-100">
+                                +
+                            </button>
+                        </div>
+
+                        <!-- Supprimer -->
+                        <a href="{% url 'delete_product' %}"
+                           class="text-sm text-red-500 hover:underline">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- RESUME PANIER -->
+        <aside class="lg:col-span-4">
+            <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-24">
+
+                <h3 class="font-semibold text-slate-800 mb-4">
+                    Résumé
+                </h3>
+
+                <div class="space-y-2 text-sm text-slate-600">
+                    <div class="flex justify-between">
+                        <span>Articles</span>
+                        <span>{{ orders|length }}</span>
+                    </div>
+
+                    <div class="flex justify-between">
+                        <span>Livraison</span>
+                        <span>—</span>
+                    </div>
+                </div>
+
+                <div class="border-t my-4"></div>
+
+                <div class="flex justify-between font-semibold text-lg">
+                    <span>Total</span>
+                    <span>—</span>
+                </div>
+
+                <button
+                    class="mt-6 w-full bg-indigo-600 hover:bg-indigo-700
+                           text-white py-3 rounded-xl font-medium transition">
+                    Passer la commande
+                </button>
+
+            </div>
+        </aside>
+
+    </div>
+    {% else %}
+    <!-- PANIER VIDE -->
+    <div class="bg-white rounded-2xl p-12 text-center shadow-sm">
+        <i class="fa-solid fa-cart-shopping text-4xl text-slate-400 mb-4"></i>
+        <p class="text-slate-600">
+            Votre panier est vide.
+        </p>
+    </div>
+    {% endif %}
+
+</div>
+{% endblock %}

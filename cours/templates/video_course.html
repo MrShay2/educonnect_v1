@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block main %}
+
+<div class="max-w-7xl mx-auto px-4 py-10 grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+    <!-- 🎥 VIDEO PLAYER -->
+    <div class="lg:col-span-full space-y-6">
+
+        <!-- TITLE -->
+        <div>
+            <h1 class="text-2xl font-bold text-slate-900">
+                {{ course_video.nom }}
+            </h1>
+            <p class="text-sm text-slate-500">
+                {{ course_video.description }}
+            </p>
+        </div>
+
+        <!-- PLAYER -->
+        <div class="bg-black rounded-2xl overflow-hidden shadow-lg aspect-video">
+            <video id="videoPlayer"
+                   class="w-full h-full"
+                   controls
+                   controlsList="nodownload"
+                   preload="metadata">
+                <source src="{{ course_video.fichier_video.url }}" type="video/mp4">
+                Votre navigateur ne supporte pas la vidéo.
+            </video>
+        </div>
+
+        <!-- VIDEO INFOS -->
+        <div class="bg-white rounded-2xl p-6 shadow-sm">
+            <h3 class="text-lg font-semibold text-slate-800 mb-2">
+                Description de la vidéo
+            </h3>
+            <p id="videoDescription" class="text-sm text-slate-600">
+                {{ course_video.desc }}
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- 🎬 JS PLAYER -->
+<script>
+function changeVideo(src, description, btn) {
+    const player = document.getElementById('videoPlayer')
+    const desc = document.getElementById('videoDescription')
+
+    player.src = src
+    player.play()
+
+    desc.textContent = description
+
+    document.querySelectorAll('aside button').forEach(b => {
+        b.classList.remove('bg-indigo-100', 'text-indigo-700')
+    })
+    btn.classList.add('bg-indigo-100', 'text-indigo-700')
+}
+</script>
+
+{% endblock %}
